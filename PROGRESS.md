@@ -1,7 +1,7 @@
 # PROGRESS & Context Handoff — UstaGarage
 
 ## Текущий статус
-- **Текущий этап:** Этап 4 завершён; далее — Этап 5 (Бэкенд ИИ-ассистента `gemini-3.1-flash-lite` / Groq и Админ-API).
+- **Текущий этап:** Этап 5 завершён; далее — Этап 6 (Интеграция Telegram-бота, обратной связи и Telegram Mini App).
 - **Папка проекта:** `c:\Timur\games\autoservice`
 - **Локальные скиллы:** `.agents/skills/frontend-design`, `.agents/skills/unslop`
 - **База данных Neon:** проект `summer-lake-74130069` (`DATABASE_URL` в `.env.local`), схема применена (`drizzle-kit push`), начальные данные загружены (`ensureSeeded`).
@@ -37,3 +37,8 @@
 - [x] 4.3 Применена схема (`drizzle-kit push`) и выполнен seed в Neon
 - [x] 4.4 Подключён публичный сайт (`/`, `/tma`, `GET /api/site`) к Neon
 - [x] 4.5 Коммит и push в GitHub
+- [x] 5.1 Сервис ИИ-агента (`src/lib/ai.ts` — Gemini 3.1 Flash Lite / Groq / локальный fallback)
+- [x] 5.2 Маршрут `POST /api/assistant` с приоритетом `qa_entries` и автосохранением ИИ-ответов и `user_messages`
+- [x] 5.3 Авторизация админа (`src/lib/auth.ts`, `/api/admin/auth`) и CRUD API (`/api/admin/content`, `services`, `qa`, `messages`, `feedback`)
+- [x] 5.4 Подключена серверная загрузка и защита `/admin` из Neon
+- [x] 5.5 Коммит и push в GitHub
