@@ -1,9 +1,10 @@
 # PROGRESS & Context Handoff — UstaGarage
 
 ## Текущий статус
-- **Текущий этап:** Этап 3 завершён; далее — Этап 4 (Настройка облачной БД Neon через CLI и Drizzle ORM).
+- **Текущий этап:** Этап 4 завершён; далее — Этап 5 (Бэкенд ИИ-ассистента `gemini-3.1-flash-lite` / Groq и Админ-API).
 - **Папка проекта:** `c:\Timur\games\autoservice`
 - **Локальные скиллы:** `.agents/skills/frontend-design`, `.agents/skills/unslop`
+- **База данных Neon:** проект `summer-lake-74130069` (`DATABASE_URL` в `.env.local`), схема применена (`drizzle-kit push`), начальные данные загружены (`ensureSeeded`).
 - **GitHub:** привязан `origin` -> `https://github.com/acabjj0011-alt/salary-.git`, активный аккаунт `acabjj0011-alt`.
 
 ## Ключевые решения и архитектура
@@ -31,3 +32,8 @@
 - [x] 3.2 Вкладки админки (Контент, Услуги, База знаний ИИ, Сообщения с редактированием/удалением, Заявки)
 - [x] 3.3 Интерфейс Telegram Mini App `/tma` (Прайс, Запись `+998`, Чат)
 - [x] 3.4 Коммит и push в GitHub
+- [x] 4.1 Создана база Neon (`summer-lake-74130069`) и обновлён `.env.local`
+- [x] 4.2 Описана схема Drizzle ORM в `src/db/schema.ts`
+- [x] 4.3 Применена схема (`drizzle-kit push`) и выполнен seed в Neon
+- [x] 4.4 Подключён публичный сайт (`/`, `/tma`, `GET /api/site`) к Neon
+- [x] 4.5 Коммит и push в GitHub

@@ -1,11 +1,12 @@
 import { PublicSiteClient } from "@/components/site/PublicSiteClient";
-import { DEFAULT_SERVICES, DEFAULT_SITE_CONTENT } from "@/lib/default-data";
+import { getPublicSiteData } from "@/lib/site-data";
 
-export default function HomePage() {
-  return (
-    <PublicSiteClient
-      content={DEFAULT_SITE_CONTENT}
-      services={DEFAULT_SERVICES}
-    />
-  );
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const { content, services } = await getPublicSiteData({
+    onlyActiveServices: true,
+  });
+
+  return <PublicSiteClient content={content} services={services} />;
 }

@@ -36,12 +36,12 @@
 
 ---
 
-### Этап 4: Настройка облачной базы данных Neon через CLI и Drizzle ORM
-* **4.1** Установить/проверить Neon CLI (`neonctl`), авторизоваться и создать облачный проект/базу данных в Neon через CLI (`neonctl projects create`), получить `DATABASE_URL`.
-* **4.2** Установить `@neondatabase/serverless`, `drizzle-orm`, `drizzle-kit` и описать схему таблиц в `src/db/schema.ts` (`site_content`, `services`, `qa_entries`, `user_messages`, `feedback_requests`).
-* **4.3** Настроить `drizzle.config.ts`, применить схему к Neon (`npx drizzle-kit push`) и написать скрипт начального наполнения (`seed.ts`) с услугами в сумах и стартовыми FAQ.
-* **4.4** Подключить публичный сайт к реальной БД Neon (загрузка контента и услуг с сервера).
-* **4.5** Сделать коммит и отправить изменения в GitHub.
+### [x] Этап 4: Настройка облачной базы данных Neon через CLI и Drizzle ORM
+* **[x] 4.1** Установить/проверить Neon CLI (`neonctl`), авторизоваться и создать облачный проект/базу данных в Neon через CLI (`neonctl projects create`), получить `DATABASE_URL`.
+* **[x] 4.2** Установить `@neondatabase/serverless`, `drizzle-orm`, `drizzle-kit` и описать схему таблиц в `src/db/schema.ts` (`site_content`, `services`, `qa_entries`, `user_messages`, `feedback_requests`).
+* **[x] 4.3** Настроить `drizzle.config.ts`, применить схему к Neon (`npx drizzle-kit push`) и написать скрипт начального наполнения (`seed.ts`) с услугами в сумах и стартовыми FAQ.
+* **[x] 4.4** Подключить публичный сайт к реальной БД Neon (загрузка контента и услуг с сервера).
+* **[x] 4.5** Сделать коммит и отправить изменения в GitHub.
 
 ---
 
