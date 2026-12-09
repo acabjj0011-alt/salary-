@@ -1,7 +1,7 @@
 # PROGRESS & Context Handoff — UstaGarage
 
 ## Текущий статус
-- **Текущий этап:** Этап 5 завершён; далее — Этап 6 (Интеграция Telegram-бота, обратной связи и Telegram Mini App).
+- **Текущий этап:** Этап 6 завершён; далее — Этап 7 (E2E-тестирование Playwright, линтеры и финальная сборка).
 - **Папка проекта:** `c:\Timur\games\autoservice`
 - **Локальные скиллы:** `.agents/skills/frontend-design`, `.agents/skills/unslop`
 - **База данных Neon:** проект `summer-lake-74130069` (`DATABASE_URL` в `.env.local`), схема применена (`drizzle-kit push`), начальные данные загружены (`ensureSeeded`).
@@ -42,3 +42,7 @@
 - [x] 5.3 Авторизация админа (`src/lib/auth.ts`, `/api/admin/auth`) и CRUD API (`/api/admin/content`, `services`, `qa`, `messages`, `feedback`)
 - [x] 5.4 Подключена серверная загрузка и защита `/admin` из Neon
 - [x] 5.5 Коммит и push в GitHub
+- [x] 6.1 Интеграция `telegram-web-app.js` и `MainButton` в `/tma`
+- [x] 6.2 Реализован `POST /api/feedback` (сохранение в Neon + уведомление в Telegram Bot API)
+- [x] 6.3 Добавлен `/api/telegram/webhook` и скрипт `scripts/setup-telegram-bot.mjs`
+- [x] 6.4 Коммит и push в GitHub

@@ -32,6 +32,13 @@ interface TelegramWebApp {
       username?: string;
     };
   };
+  MainButton?: {
+    setText?: (text: string) => void;
+    show?: () => void;
+    hide?: () => void;
+    onClick?: (cb: () => void) => void;
+    offClick?: (cb: () => void) => void;
+  };
 }
 
 declare global {
@@ -86,6 +93,8 @@ export function TelegramMiniAppClient({
     },
   ]);
 
+  const bookingFormRef = useRef<HTMLFormElement>(null);
+
   useEffect(() => {
     const webApp = window.Telegram?.WebApp;
     if (!webApp) return;
@@ -98,6 +107,27 @@ export function TelegramMiniAppClient({
     });
     return () => cancelAnimationFrame(rafId);
   }, []);
+
+  useEffect(() => {
+    const mainBtn = window.Telegram?.WebApp?.MainButton;
+    if (!mainBtn) return;
+
+    if (tab !== "book" || formSent) {
+      mainBtn.hide?.();
+      return;
+    }
+
+    mainBtn.setText?.("Отправить заявку");
+    mainBtn.show?.();
+    const onMainClick = () => {
+      bookingFormRef.current?.requestSubmit();
+    };
+    mainBtn.onClick?.(onMainClick);
+    return () => {
+      mainBtn.offClick?.(onMainClick);
+      mainBtn.hide?.();
+    };
+  }, [tab, formSent]);
 
   const handleBookService = (serviceTitle: string) => {
     setSelectedService(serviceTitle);
@@ -308,7 +338,11 @@ export function TelegramMiniAppClient({
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleBookingSubmit} className="mt-4 space-y-3">
+              <form
+                ref={bookingFormRef}
+                onSubmit={handleBookingSubmit}
+                className="mt-4 space-y-3"
+              >
                 {formError ? (
                   <div className="rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-[var(--semantic-err)]">
                     {formError}

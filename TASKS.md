@@ -57,11 +57,11 @@
 
 ---
 
-### Этап 6: Интеграция Telegram-бота, обратной связи и Telegram Mini App
-* **6.1** Подключить `telegram-web-app.js` и логику Telegram WebApp в `/tma` (автоподстановка данных пользователя Telegram, MainButton, отправка заявок и вопросов в Neon).
-* **6.2** Реализовать `POST /api/feedback`: сохранение заявки в Neon, отображение в `/admin` и мгновенная отправка уведомления через Telegram Bot API (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_CHAT_ID`).
-* **6.3** Добавить `/api/telegram/webhook` и скрипт/инструкцию настройки меню-кнопки бота для запуска `/tma`.
-* **6.4** Сделать коммит и отправить изменения в GitHub.
+### [x] Этап 6: Интеграция Telegram-бота, обратной связи и Telegram Mini App
+* **[x] 6.1** Подключить `telegram-web-app.js` и логику Telegram WebApp в `/tma` (автоподстановка данных пользователя Telegram, MainButton, отправка заявок и вопросов в Neon).
+* **[x] 6.2** Реализовать `POST /api/feedback`: сохранение заявки в Neon, отображение в `/admin` и мгновенная отправка уведомления через Telegram Bot API (`TELEGRAM_BOT_TOKEN` -> `TELEGRAM_CHAT_ID`).
+* **[x] 6.3** Добавить `/api/telegram/webhook` и скрипт/инструкцию настройки меню-кнопки бота для запуска `/tma`.
+* **[x] 6.4** Сделать коммит и отправить изменения в GitHub.
 
 ---
 
