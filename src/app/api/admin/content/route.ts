@@ -25,29 +25,31 @@ export async function PUT(request: Request) {
     const db = getDb();
 
     const keys = Object.keys(DEFAULT_SITE_CONTENT) as Array<keyof SiteContentMap>;
-    for (const key of keys) {
-      if (typeof body[key] === "string") {
-        const value = body[key] as string;
-        const existing = await db
-          .select({ id: siteContent.id })
-          .from(siteContent)
-          .where(eq(siteContent.key, key));
-
-        if (existing.length > 0) {
-          await db
-            .update(siteContent)
-            .set({ value, updatedAt: new Date() })
+    await Promise.all(
+      keys
+        .filter((key) => typeof body[key] === "string")
+        .map(async (key) => {
+          const value = body[key] as string;
+          const existing = await db
+            .select({ id: siteContent.id })
+            .from(siteContent)
             .where(eq(siteContent.key, key));
-        } else {
-          await db.insert(siteContent).values({
-            key,
-            label: key,
-            value,
-            groupName: "general",
-          });
-        }
-      }
-    }
+
+          if (existing.length > 0) {
+            await db
+              .update(siteContent)
+              .set({ value, updatedAt: new Date() })
+              .where(eq(siteContent.key, key));
+          } else {
+            await db.insert(siteContent).values({
+              key,
+              label: key,
+              value,
+              groupName: "general",
+            });
+          }
+        })
+    );
 
     const { content } = await getPublicSiteData();
     return NextResponse.json(content);

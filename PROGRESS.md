@@ -1,7 +1,7 @@
 # PROGRESS & Context Handoff — UstaGarage
 
 ## Текущий статус
-- **Текущий этап:** Этап 6 завершён; далее — Этап 7 (E2E-тестирование Playwright, линтеры и финальная сборка).
+- **Текущий этап:** Все этапы (1–7) завершены! Проект готов к продакшену.
 - **Папка проекта:** `c:\Timur\games\autoservice`
 - **Локальные скиллы:** `.agents/skills/frontend-design`, `.agents/skills/unslop`
 - **База данных Neon:** проект `summer-lake-74130069` (`DATABASE_URL` в `.env.local`), схема применена (`drizzle-kit push`), начальные данные загружены (`ensureSeeded`).
@@ -46,3 +46,7 @@
 - [x] 6.2 Реализован `POST /api/feedback` (сохранение в Neon + уведомление в Telegram Bot API)
 - [x] 6.3 Добавлен `/api/telegram/webhook` и скрипт `scripts/setup-telegram-bot.mjs`
 - [x] 6.4 Коммит и push в GitHub
+- [x] 7.1 Установлен и настроен `@playwright/test` (`playwright.config.ts`)
+- [x] 7.2 Написаны 5 сквозных E2E-тестов в `tests/e2e.spec.ts`
+- [x] 7.3 Пройдены `npm run lint`, `tsc --noEmit`, `npm run build` и `npx playwright test` (5/5 passed)
+- [x] 7.4 Обновлён `PROGRESS.md`, выполнен финальный коммит и push в GitHub
